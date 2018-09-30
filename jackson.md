@@ -77,7 +77,7 @@ private Date createTime;
 > 相关源码org.springframework.boot.autoconfigure.jackson
 
 ```
-JACKSON (JacksonProperties)
+# JACKSON(JacksonProperties)
 spring.jackson.date-format= # Date format string or a fully-qualified date format class name. For instance `yyyy-MM-dd HH:mm:ss`.
 spring.jackson.default-property-inclusion= # Controls the inclusion of properties during serialization.
 spring.jackson.deserialization.*= # Jackson on/off features that affect the way Java objects are deserialized.
