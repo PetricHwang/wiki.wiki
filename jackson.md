@@ -3,8 +3,6 @@
 1. [Jackson](#jackson)
 1. [JacksonProperties](#jacksonproperties)
 
-
-
 ## @ConfigurationProperties
 > springboot注入properties属性到对象
 
@@ -76,17 +74,26 @@ private Date createTime;
 
 > 相关源码org.springframework.boot.autoconfigure.jackson
 
-```text
-# JACKSON(JacksonProperties)
-spring.jackson.date-format= # Date format string or a fully-qualified date format class name. For instance `yyyy-MM-dd HH:mm:ss`.
-spring.jackson.default-property-inclusion= # Controls the inclusion of properties during serialization.
-spring.jackson.deserialization.*= # Jackson on/off features that affect the way Java objects are deserialized.
-spring.jackson.generator.*= # Jackson on/off features for generators.
-spring.jackson.joda-date-time-format= # Joda date time format string. If not configured, "date-format" will be used as a fallback if it is configured with a format string.
-spring.jackson.locale= # Locale used for formatting.
-spring.jackson.mapper.*= # Jackson general purpose on/off features.
-spring.jackson.parser.*= # Jackson on/off features for parsers.
-spring.jackson.property-naming-strategy= # One of the constants on Jackson's PropertyNamingStrategy. Can also be a fully-qualified class name of a PropertyNamingStrategy subclass.
-spring.jackson.serialization.*= # Jackson on/off features that affect the way Java objects are serialized.
-spring.jackson.time-zone= # Time zone used when formatting dates. For instance `America/Los_Angeles`
-```
+* JACKSON(JacksonProperties)
+  - spring.jackson.date-format 
+      > 指定日期格式，比如yyyy-MM-dd HH:mm:ss，或者具体的格式化类的全限定名
+  - spring.jackson.default-property-inclusion
+      > 指定序列化时属性的inclusion方式，具体查看JsonInclude.Include枚举，比如NON_NULL
+  - spring.jackson.deserialization.*
+      > 是否开启Jackson的反序列化某些参数，具体查询DeserializationFeature，比如spring.jackson.deserialization.FAIL_ON_UNKNOWN_PROPERTIES=true，JSON属性a在javaBean中没这个a属性就报错
+  - spring.jackson.generator.*
+      > 是否开启json的generators.某些参数
+  - spring.jackson.joda-date-time-format 
+      > Joda date time format string. If not configured, "date-format" will be used as a fallback if it is configured with a format string.
+  - spring.jackson.locale
+      > Locale used for formatting.
+  - spring.jackson.mapper.*
+      > Jackson general purpose on/off features.
+  - spring.jackson.parser.* 
+      > Jackson on/off features for parsers.
+  - spring.jackson.property-naming-strategy
+      > One of the constants on Jackson's PropertyNamingStrategy. Can also be a fully-qualified class name of a PropertyNamingStrategy subclass.
+  - spring.jackson.serialization.* 
+      > Jackson on/off features that affect the way Java objects are serialized.
+  - spring.jackson.time-zone 
+      >Time zone used when formatting dates. For instance `America/Los_Angeles`
