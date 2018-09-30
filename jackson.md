@@ -84,16 +84,16 @@ private Date createTime;
   - spring.jackson.generator.*
       > 是否开启json的generators.某些参数
   - spring.jackson.joda-date-time-format 
-      > Joda date time format string. If not configured, "date-format" will be used as a fallback if it is configured with a format string.
+      > 指定Joda date/time的格式，比如yyyy-MM-dd HH:mm:ss). 如果没有配置的话，dateformat会作为backup
   - spring.jackson.locale
-      > Locale used for formatting.
+      > 指定json使用的Locale
   - spring.jackson.mapper.*
-      > Jackson general purpose on/off features.
+      > 是否开启Jackson通用的特性
   - spring.jackson.parser.* 
-      > Jackson on/off features for parsers.
+      > 是否开启jackson的parser特性
   - spring.jackson.property-naming-strategy
-      > One of the constants on Jackson's PropertyNamingStrategy. Can also be a fully-qualified class name of a PropertyNamingStrategy subclass.
+      > 指定PropertyNamingStrategy (CAMEL_CASE_TO_LOWER_CASE_WITH_UNDERSCORES)或者指定PropertyNamingStrategy子类的全限定类名
   - spring.jackson.serialization.* 
-      > Jackson on/off features that affect the way Java objects are serialized.
+      > 是否开启jackson的序列化的某些特性
   - spring.jackson.time-zone 
-      >Time zone used when formatting dates. For instance `America/Los_Angeles`
+      > 指定日期格式化时区，比如America/Los_Angeles或者GMT+8
