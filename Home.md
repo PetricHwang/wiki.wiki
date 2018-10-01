@@ -1,2 +1,2 @@
-# [Spring Boot](spring-boot)
-# [Spring Cloud](spring-cloud)
+* [Spring Boot](spring-boot)
+* [Spring Cloud](spring-cloud)
