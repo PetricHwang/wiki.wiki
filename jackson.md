@@ -39,6 +39,8 @@ public class ApplicationTests {
 }
 ```
 ## Jackson
+> [Jackson框架高级应用](https://www.ibm.com/developerworks/cn/java/jackson-advanced-application/)
+
 >springboot 默认使用 jackson 解析 json
 ```
 spring.jackson.date-format=yyyy-MM-dd HH:mm:ss
