@@ -16,7 +16,7 @@ public class TraceAutoConfiguration {
     return new Random();
   }
 
-  //是否需要传输到zipkin服务端
+  // 是否需要传输到zipkin服务端
   @Bean
   @ConditionalOnMissingBean
   public Sampler defaultTraceSampler() {
