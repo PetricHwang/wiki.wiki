@@ -1,2 +1,2 @@
 * [Jackson](jackson)
-* [actuator](actuator)
+* [Actuator](actuator)
