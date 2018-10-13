@@ -21,7 +21,7 @@ public Random randomForSpanIds() {
 ```
 
 ### @PostConstruct
->构造函数之后，init之前执行
+>在具体Bean的实例化过程中，@PostConstruct注释的方法，会在构造方法之后，init方法之前进行调用
 ```java
 @Configuration
 protected static class TraceInterceptorConfiguration {
