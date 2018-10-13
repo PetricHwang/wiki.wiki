@@ -5,7 +5,7 @@
 @ConditionalOnProperty(value="spring.sleuth.enabled", matchIfMissing=true)  //缺少spring.sleuth.enabled时是否可以加载。如果为true，没有该property也会正常加载；反之报错
 @ConfigurationProperties("spring.sleuth.keys") 自动注入properties文件中的属性到类中，该类要实例化需要@EnableConfigurationProperties
 @EnableConfigurationProperties({TraceKeys.class, SleuthProperties.class}) // 使TraceKeys.class和SleuthProperties.class实例化并(注入properties文件的值到相应的对象中，TraceKey.class和SleuthProperties都需要@ConfigurationProperties）
-@ConditionalOnMissingBean // 不存在该类型的对象才生成
+@ConditionalOnMissingBean // 仅仅在当前上下文中不存在某个对象时，才会实例化一个Bean；可以给该注解传入参数例如@ConditionOnMissingBean(name = "example")，这个表示如果name为“example”的bean存在，这该注解修饰的代码块不执行。
 ```
 
 ```java
