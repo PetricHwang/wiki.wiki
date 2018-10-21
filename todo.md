@@ -1,1 +1,6 @@
 - Resource系列；Spring中对资源读取的工具
+  - 文件（FileSystemResource）
+  - Classpath资源（ClasspathResource）
+  - URL资源（UrlResource）
+  - InputStream资源（InputStreamResource）
+  - Byte数组（ByteArrayResource）
