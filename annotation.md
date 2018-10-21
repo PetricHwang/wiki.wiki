@@ -6,7 +6,7 @@
 @ConfigurationProperties("spring.sleuth.keys") 自动注入properties文件中的属性到类中，该类要实例化需要@EnableConfigurationProperties
 @EnableConfigurationProperties({TraceKeys.class, SleuthProperties.class}) // 使TraceKeys.class和SleuthProperties.class实例化并(注入properties文件的值到相应的对象中，TraceKey.class和SleuthProperties都需要@ConfigurationProperties）
 
-@Import 导入组件，id默认是组件的全类名 // 实现ImportSelector，返回需要导入的组件的全类名数组
+@Import // 导入组件，id默认是组件的全类名；Spring Boot 使用最多是实现ImportSelector，返回需要导入的组件的全类名数组
 ```
 
 - [@ConditionalOnMissingBean](#conditionalonmissingbean)
