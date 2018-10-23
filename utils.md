@@ -119,7 +119,7 @@ toObject：基础类型数据数组转换为对应的Object数组
 ```
 
 ### org.apache.commons.lang.StringEscapeUtils
->参考：[org.apache.commons.lang3.StringEscapeUtils](#org.apache.commons.lang3.stringescapeutils)
+>参考：[org.apache.commons.lang3.StringEscapeUtils](#orgapachecommonslang3stringescapeutils)
 
 
 ### org.apache.http.client.utils.URLEncodedUtils
