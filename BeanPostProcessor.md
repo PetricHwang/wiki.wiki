@@ -27,7 +27,7 @@ Spring底层对BeanPostProcessor的使用
 1. ApplicationContextAwareProcessor 组件里注入IOC容器
 2. BeanValidationPostProcessor 数据校验，对象创建完，对赋值后数据校验，web页面提交值校验
 3. InitDestroyAnnotationBeanPostProcessor 执行处理javax.annotation.PostConstruct和javax.annotation.PreDestroy注释的方法
-4. AutowiredAnnotationBeanPostProcessor
+4. AutowiredAnnotationBeanPostProcessor 处理@Autowired注解
 */
 
 ```
