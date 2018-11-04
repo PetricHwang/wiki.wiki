@@ -10,6 +10,7 @@ https://www.cnblogs.com/zrtqsk/p/3735273.html
 /**
 *bean初始化前后
 */
+@Component
 public class MyBeanPostProcessor implements BeanPostProcessor {
 
     /**
