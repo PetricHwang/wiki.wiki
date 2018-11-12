@@ -2,6 +2,12 @@
 - [MongoDB](#mongodb)
 
 ### MySQL
+build.gradle
+```java
+compile("org.springframework.boot:spring-boot-starter-data-jpa")
+compile("mysql:mysql-connector-java")
+```
+
 application.properties
 ```java
 # spring jpa
@@ -52,6 +58,11 @@ CREATE TABLE `user` (
 ```
 
 ### MongoDB
+build.gradle
+```java
+compile("org.springframework.boot:spring-boot-starter-data-mongodb")
+```
+
 application.properties
 ```java
 # mongodb
