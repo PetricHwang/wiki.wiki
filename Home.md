@@ -4,3 +4,4 @@
 * [TODO](todo)
 * [BigInteger](biginteger)
 * [BeanPostProcessor](BeanPostProcessor)
+* [Spring Data JPA id IDENTITY](spring-data-jpa-id-identity)
