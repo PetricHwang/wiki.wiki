@@ -5,3 +5,4 @@
 * [BigInteger](biginteger)
 * [BeanPostProcessor](BeanPostProcessor)
 * [Spring Data JPA id IDENTITY](spring-data-jpa-id-identity)
+* [Java Message Digest](https://blog.csdn.net/wwwdc1012/article/details/72654348)
