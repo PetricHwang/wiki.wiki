@@ -1,3 +1,4 @@
+SET UTC 
 ```
 [root@xx]# date
 [root@xx]# ln -sf /usr/share/zoneinfo/UTC /etc/localtime
