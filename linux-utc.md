@@ -38,7 +38,7 @@
   java -cp .;\usr\local\temp\javatest\commons-lang3-3.7.jar Main
   ```
 
-  Result
+- Result
   ```
   now==>Sun Nov 25 04:11:43 UTC 2018
   TIME_ZONE_8==>20181125121143
