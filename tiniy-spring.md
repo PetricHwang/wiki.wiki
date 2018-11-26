@@ -3,7 +3,7 @@
 
 ## XmlBeanDefinitionReaderTest
 ```java
-AbstractBeanDefinitionReader // 从配置中读取BeanDefinition
+AbstractBeanDefinitionReader // 从配置中读取bean并解析为BeanDefinition
 private Map<String,BeanDefinition> registry; // 存储各种bean定义，key为beanId
 ```
 
