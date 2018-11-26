@@ -1,5 +1,7 @@
 [参考](https://www.zybuluo.com/dugu9sword/note/382745)
 
+
+## XmlBeanDefinitionReaderTest
 ```java
 AbstractBeanDefinitionReader // 从配置中读取BeanDefinition
 private Map<String,BeanDefinition> registry; // 存储各种bean定义，key为beanId
@@ -95,3 +97,19 @@ value = {BeanDefinition@1486}
 
 ```
 
+## BeanFactoryTest
+```java
+将AbstractBeanDefinitionReader#registry扔到AbstractBeanFactory#registerBeanDefinition中
+
+public abstract class AbstractBeanFactory implements BeanFactory {
+    // key: beanId, value:beanDefinition
+    private Map<String, BeanDefinition> beanDefinitionMap = new ConcurrentHashMap<String, BeanDefinition>();
+
+    // beanId
+    private final List<String> beanDefinitionNames = new ArrayList<String>();
+    // 
+    private List<BeanPostProcessor> beanPostProcessors = new ArrayList<BeanPostProcessor>();
+
+    // ...
+}
+```
