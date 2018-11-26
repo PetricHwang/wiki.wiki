@@ -36,7 +36,7 @@ private Map<String,BeanDefinition> registry; // 存储各种bean定义，key为b
 </beans>
 ```
 ```java
-1. XmlBeanDefinitionReaderTest // 读取xml配置文件，并解析bean保存到 registry
+1. XmlBeanDefinitionReaderTest // 继承AbstractBeanDefinitionReader；读取xml配置文件，并解析bean保存到 registry
 private Map<String,BeanDefinition> registry;
 key=outputService,helloWorldService,autoProxyCreator,timeInterceptor,aspectjAspect
 
