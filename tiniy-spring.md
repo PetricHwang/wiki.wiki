@@ -107,7 +107,7 @@ public abstract class AbstractBeanFactory implements BeanFactory {
 
     // beanId
     private final List<String> beanDefinitionNames = new ArrayList<String>();
-    // bean的后置处理器，在所有bean beanFactory.registerBeanDefinition之后执行beanPostProcessors.add() 
+    // bean的后置处理器，在所有bean beanFactory.registerBeanDefinition之后执行beanPostProcessors.add()，查看refresh()
     private List<BeanPostProcessor> beanPostProcessors = new ArrayList<BeanPostProcessor>();
 
     // ...
