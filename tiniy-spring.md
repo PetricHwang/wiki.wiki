@@ -171,3 +171,8 @@ protected void applyPropertyValues(Object bean, BeanDefinition mbd) throws Excep
 	}
 }
 ```
+
+## ApplicationContextTest
+```java
+
+```
