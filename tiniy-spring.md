@@ -187,5 +187,35 @@ protected Object initializeBean(Object bean, String name) throws Exception {
 
 ## ApplicationContextTest
 ```java
+AbstractApplicationContext
 
+public void refresh() throws Exception {
+	loadBeanDefinitions(beanFactory); // 1.1
+	registerBeanPostProcessors(beanFactory); // 1.2
+	onRefresh(); // 1.3
+}
+
+// 1.1
+ClassPathXmlApplicationContext
+@Override
+protected void loadBeanDefinitions(AbstractBeanFactory beanFactory) throws Exception {
+	XmlBeanDefinitionReader xmlBeanDefinitionReader = new XmlBeanDefinitionReader(new ResourceLoader());
+	xmlBeanDefinitionReader.loadBeanDefinitions(configLocation);
+	for (Map.Entry<String, BeanDefinition> beanDefinitionEntry : xmlBeanDefinitionReader.getRegistry().entrySet()) {
+		beanFactory.registerBeanDefinition(beanDefinitionEntry.getKey(), beanDefinitionEntry.getValue());
+	}
+}
+
+// 1.2
+protected void registerBeanPostProcessors(AbstractBeanFactory beanFactory) throws Exception {
+	List beanPostProcessors = beanFactory.getBeansForType(BeanPostProcessor.class);
+	for (Object beanPostProcessor : beanPostProcessors) {
+		beanFactory.addBeanPostProcessor((BeanPostProcessor) beanPostProcessor);
+	}
+}
+
+// 1.3
+protected void onRefresh() throws Exception{
+	beanFactory.preInstantiateSingletons();
+}
 ```
