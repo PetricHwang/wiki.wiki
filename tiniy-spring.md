@@ -1,0 +1,97 @@
+[参考](https://www.zybuluo.com/dugu9sword/note/382745)
+
+```java
+AbstractBeanDefinitionReader // 从配置中读取BeanDefinition
+private Map<String,BeanDefinition> registry; // 存储各种bean定义，key为beanId
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:tx="http://www.springframework.org/schema/tx" xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+	http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+	http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+
+    <bean id="outputService" class="us.codecraft.tinyioc.OutputServiceImpl">
+    </bean>
+
+    <bean id="helloWorldService" class="us.codecraft.tinyioc.HelloWorldServiceImpl">
+        <property name="text" value="Hello World!"></property>
+        <property name="outputService" ref="outputService"></property>
+    </bean>
+
+    <bean id="autoProxyCreator" class="us.codecraft.tinyioc.aop.AspectJAwareAdvisorAutoProxyCreator"></bean>
+
+    <bean id="timeInterceptor" class="us.codecraft.tinyioc.aop.TimerInterceptor"></bean>
+
+    <bean id="aspectjAspect" class="us.codecraft.tinyioc.aop.AspectJExpressionPointcutAdvisor">
+        <property name="advice" ref="timeInterceptor"></property>
+        <property name="expression" value="execution(* us.codecraft.tinyioc.*.*(..))"></property>
+    </bean>
+
+</beans>
+```
+```java
+1. XmlBeanDefinitionReaderTest // 读取xml配置文件，并解析bean保存到 registry
+private Map<String,BeanDefinition> registry;
+key=outputService,helloWorldService,autoProxyCreator,timeInterceptor,aspectjAspect
+
+key = "outputService"
+value = {BeanDefinition@1244} 
+ bean = null
+ beanClass = {Class@1084} "class us.codecraft.tinyioc.OutputServiceImpl"
+ beanClassName = "us.codecraft.tinyioc.OutputServiceImpl"
+ propertyValues = {PropertyValues@1253} 
+  propertyValueList = {ArrayList@1590}  size = 0
+
+key = "helloWorldService"
+value = {BeanDefinition@1160} 
+ bean = null
+ beanClass = {Class@1233} "class us.codecraft.tinyioc.HelloWorldServiceImpl"
+ beanClassName = "us.codecraft.tinyioc.HelloWorldServiceImpl"
+ propertyValues = {PropertyValues@1518} 
+  propertyValueList = {ArrayList@1594}  size = 2
+   0 = {PropertyValue@1596} 
+    name = "text"
+    value = "Hello World!"
+   1 = {PropertyValue@1597} 
+    name = "outputService"
+    value = {BeanReference@1601} 
+	
+key = "autoProxyCreator"
+value = {BeanDefinition@1336} 
+ bean = null
+ beanClass = {Class@1334} "class us.codecraft.tinyioc.aop.AspectJAwareAdvisorAutoProxyCreator"
+ beanClassName = "us.codecraft.tinyioc.aop.AspectJAwareAdvisorAutoProxyCreator"
+ propertyValues = {PropertyValues@1515} 
+  propertyValueList = {ArrayList@1609}  size = 0
+
+
+key = "timeInterceptor"
+value = {BeanDefinition@1414} 
+ bean = null
+ beanClass = {Class@1411} "class us.codecraft.tinyioc.aop.TimerInterceptor"
+ beanClassName = "us.codecraft.tinyioc.aop.TimerInterceptor"
+ propertyValues = {PropertyValues@1512} 
+  propertyValueList = {ArrayList@1584}  size = 0  
+
+key = "aspectjAspect"
+value = {BeanDefinition@1486} 
+ bean = null
+ beanClass = {Class@1483} "class us.codecraft.tinyioc.aop.AspectJExpressionPointcutAdvisor"
+ beanClassName = "us.codecraft.tinyioc.aop.AspectJExpressionPointcutAdvisor"
+ propertyValues = {PropertyValues@1611} 
+  propertyValueList = {ArrayList@1613}  size = 2
+   0 = {PropertyValue@1615} 
+    name = "advice"
+    value = {BeanReference@1618} 
+   1 = {PropertyValue@1616} 
+    name = "expression"
+    value = "execution(* us.codecraft.tinyioc.*.*(..))"  
+
+```
+
