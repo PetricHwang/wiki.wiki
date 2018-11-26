@@ -219,3 +219,36 @@ protected void onRefresh() throws Exception{
 	beanFactory.preInstantiateSingletons();
 }
 ```
+
+## registerBeanPostProcessors
+```java
+public void refresh() throws Exception {
+	loadBeanDefinitions(beanFactory);
+	registerBeanPostProcessors(beanFactory); // 1.1
+	onRefresh();
+}
+
+// 1.1
+protected void registerBeanPostProcessors(AbstractBeanFactory beanFactory) throws Exception {
+	List beanPostProcessors = beanFactory.getBeansForType(BeanPostProcessor.class); // 1.2
+	for (Object beanPostProcessor : beanPostProcessors) {
+		beanFactory.addBeanPostProcessor((BeanPostProcessor) beanPostProcessor); // 1.3
+	}
+}
+
+// 1.2
+public List getBeansForType(Class type) throws Exception {
+	List beans = new ArrayList<Object>();
+	for (String beanDefinitionName : beanDefinitionNames) {
+		if (type.isAssignableFrom(beanDefinitionMap.get(beanDefinitionName).getBeanClass())) {
+			beans.add(getBean(beanDefinitionName)); 
+		}
+	}
+	return beans;
+}
+// 1.3
+public void addBeanPostProcessor(BeanPostProcessor beanPostProcessor) throws Exception {
+	this.beanPostProcessors.add(beanPostProcessor);
+}
+private List<BeanPostProcessor> beanPostProcessors = new ArrayList<BeanPostProcessor>();
+```
