@@ -125,7 +125,7 @@ public Object getBean(String name) throws Exception {
 	Object bean = beanDefinition.getBean();
 	if (bean == null) {
 		bean = doCreateBean(beanDefinition); // 1.1
-		bean = initializeBean(bean, name);
+		bean = initializeBean(bean, name); // 2.1
 		beanDefinition.setBean(bean);
 	}
 	return bean;
@@ -169,6 +169,19 @@ protected void applyPropertyValues(Object bean, BeanDefinition mbd) throws Excep
 			declaredField.set(bean, value);
 		}
 	}
+}
+
+// 2.1
+protected Object initializeBean(Object bean, String name) throws Exception {
+	for (BeanPostProcessor beanPostProcessor : beanPostProcessors) {
+		bean = beanPostProcessor.postProcessBeforeInitialization(bean, name);
+	}
+
+	// TODO:call initialize method
+	for (BeanPostProcessor beanPostProcessor : beanPostProcessors) {
+		bean = beanPostProcessor.postProcessAfterInitialization(bean, name);
+	}
+	return bean;
 }
 ```
 
