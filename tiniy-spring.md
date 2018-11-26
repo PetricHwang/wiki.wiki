@@ -113,3 +113,61 @@ public abstract class AbstractBeanFactory implements BeanFactory {
     // ...
 }
 ```
+
+## AbstractBeanFactory
+```java
+@Override
+public Object getBean(String name) throws Exception {
+	BeanDefinition beanDefinition = beanDefinitionMap.get(name);
+	if (beanDefinition == null) {
+		throw new IllegalArgumentException("No bean named " + name + " is defined");
+	}
+	Object bean = beanDefinition.getBean();
+	if (bean == null) {
+		bean = doCreateBean(beanDefinition); // 1.1
+		bean = initializeBean(bean, name);
+		beanDefinition.setBean(bean);
+	}
+	return bean;
+}
+
+// 1.1
+protected Object doCreateBean(BeanDefinition beanDefinition) throws Exception {
+	Object bean = createBeanInstance(beanDefinition); // 1.2
+	beanDefinition.setBean(bean);
+	applyPropertyValues(bean, beanDefinition); // 1.3
+	return bean;
+}
+
+// 1.2
+protected Object createBeanInstance(BeanDefinition beanDefinition) throws Exception {
+	return beanDefinition.getBeanClass().newInstance();
+}
+
+// 1.3
+protected void applyPropertyValues(Object bean, BeanDefinition mbd) throws Exception {
+	if (bean instanceof BeanFactoryAware) {
+		((BeanFactoryAware) bean).setBeanFactory(this);
+	}
+	for (PropertyValue propertyValue : mbd.getPropertyValues().getPropertyValues()) {
+		Object value = propertyValue.getValue();
+		if (value instanceof BeanReference) {
+			BeanReference beanReference = (BeanReference) value;
+			value = getBean(beanReference.getName());
+		}
+
+		try {
+			Method declaredMethod = bean.getClass().getDeclaredMethod(
+					"set" + propertyValue.getName().substring(0, 1).toUpperCase()
+							+ propertyValue.getName().substring(1), value.getClass());
+			declaredMethod.setAccessible(true);
+
+			declaredMethod.invoke(bean, value);
+		} catch (NoSuchMethodException e) {
+			Field declaredField = bean.getClass().getDeclaredField(propertyValue.getName());
+			declaredField.setAccessible(true);
+			declaredField.set(bean, value);
+		}
+	}
+}
+```
