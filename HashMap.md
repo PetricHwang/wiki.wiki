@@ -1,0 +1,4 @@
+- hashmap 恶意攻击同一个桶
+  - http://www.cnblogs.com/zhangminghui/p/4210800.html
+  - https://blog.csdn.net/zly9923218/article/details/51656920
+  - https://blog.csdn.net/weixin_42340670/article/details/80673127
