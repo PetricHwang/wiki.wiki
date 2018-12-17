@@ -14,3 +14,4 @@
 * [Linux Root](linux-root)
 * [CNAME Q](https://www.guokr.com/blog/782861/)
 * [HashMap](HashMap)
+* [boolean Boolean success isSuccess](boolean-Boolean-success-isSuccess)
