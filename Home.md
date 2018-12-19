@@ -15,4 +15,4 @@
 * [CNAME Q](https://www.guokr.com/blog/782861/)
 * [HashMap](HashMap)
 * [boolean Boolean success isSuccess](boolean-Boolean-success-isSuccess)
-* [Hibernate Validator](http://docs.jboss.org/hibernate/validator-backup/4.3/reference/zh-CN/html/validator-customconstraints.html)
+* [Hibernate Validator](#hibernate-validator)
