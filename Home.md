@@ -15,4 +15,4 @@
 * [CNAME Q](https://www.guokr.com/blog/782861/)
 * [HashMap](HashMap)
 * [boolean Boolean success isSuccess](boolean-Boolean-success-isSuccess)
-* [Hibernate Validator](#hibernate-validator)
+* [Hibernate Validator](hibernate-validator)
