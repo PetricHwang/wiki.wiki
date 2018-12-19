@@ -38,19 +38,22 @@ public @interface NotNull {
 ```
 NotNullValidator
 ```java
-@Documented
-@Constraint(validatedBy = NotNullValidator.class)
-@Target({METHOD, FIELD, ANNOTATION_TYPE, CONSTRUCTOR, PARAMETER})
-@Retention(RUNTIME)
-public @interface NotNull {
+public class NotNullValidator extends BaseValidator implements ConstraintValidator<NotNull, Object> {
 
-    ResultEnum value() default ResultEnum.ERROR_HTTP_PARSE_BODY;
+    @Override
+    public void initialize(NotNull constraint) {
+        resultEnum = constraint.value();
+    }
 
-    String message() default "{error.param.default}";
+    @Override
+    public boolean isValid(Object value, ConstraintValidatorContext context) {
+        if (Objects.isNull(value)) {
+            setValidationErrorMessage(context);
+            return false;
+        }
 
-    Class<?>[] groups() default {};
-
-    Class<? extends Payload>[] payload() default {};
+        return true;
+    }
 }
 ```
 Msisdn
@@ -84,6 +87,7 @@ public class MsisdnValidator extends BaseValidator implements ConstraintValidato
 
     @Override
     public boolean isValid(CharSequence value, ConstraintValidatorContext context) {
+        // 根据Bean Validation中所推荐的做法, 我们认为null是合法的值. 如果null对于这个元素来说是不合法的话,那么它应该使用@NotNull来标注.
         if (Objects.isNull(value)) {
             return true;
         }
