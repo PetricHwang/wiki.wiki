@@ -9,7 +9,7 @@
 * [Linux UTC](linux-utc)
 * [InputStream String](https://blog.csdn.net/lmy86263/article/details/60479350)
 * [Tiny Spring](tiniy-spring)
-* [Gradle](https://www.yiibai.com/gradle/gradle_build_script.html)
+* [Gradle](gradle)
 * [Gradle Task顺序](https://blog.csdn.net/lzyzsd/article/details/46935405)
 * [Linux Root](linux-root)
 * [CNAME Q](https://www.guokr.com/blog/782861/)
