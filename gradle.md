@@ -18,11 +18,10 @@ dependencyManagement {
 ```
 
 ```
-// buildscript 表示gradle需要的插件
+// buildscript表示gradle需要的插件
 buildscript {
     ext {
         springBootVersion = '1.5.15.RELEASE'
-        springCloudSleuthVersion = '1.2.5.RELEASE'
     }
     repositories {
         maven { url "http://maven.aliyun.com/nexus/content/groups/public/" }
@@ -30,8 +29,11 @@ buildscript {
         mavenCentral()
     }
     dependencies {
+        // #org.springframework.boot
         classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
+        // #io.spring.dependency-management 自动寻找依赖版本(https://plugins.gradle.org/plugin/io.spring.dependency-management)
         classpath "io.spring.gradle:dependency-management-plugin:1.0.6.RELEASE"
+        // #sonarqube-gradle-plugin
         classpath "org.sonarsource.scanner.gradle:sonarqube-gradle-plugin:2.6.2"
     }
 }
@@ -39,9 +41,9 @@ buildscript {
 apply plugin: 'java'
 apply plugin: 'idea'
 apply plugin: 'war'
-apply plugin: 'io.spring.dependency-management'
-apply plugin: 'org.springframework.boot'
-apply plugin: 'org.sonarqube'
+apply plugin: 'io.spring.dependency-management' // #io.spring.dependency-management 自动寻找依赖版本
+apply plugin: 'org.springframework.boot' // #org.springframework.boot
+apply plugin: 'org.sonarqube' // #sonarqube-gradle-plugin
 
 assert JavaVersion.current().java8Compatible:
         "At least Java $javaVersion is required, current JVM is ${JavaVersion.current()}"
@@ -88,13 +90,10 @@ processResources {
         expand(project.properties)
     }
 }
-//
-dependencyManagement {
-    dependencies {
-        imports {
-            mavenBom("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
-        }
-    }
+
+// #spring-cloud-dependencies
+ext {
+    springCloudVersion = 'Edgware.SR5'
 }
 
 dependencies {
@@ -115,6 +114,16 @@ dependencies {
     testCompile("org.springframework.boot:spring-boot-starter-test")
 }
 
+
+
+dependencyManagement {
+    dependencies {
+        imports {
+            // #spring-cloud-dependencies
+            mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+        }
+    }
+}
 ```
 
 // 参考
