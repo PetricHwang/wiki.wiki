@@ -4,8 +4,10 @@ https://blog.csdn.net/itfootball/article/details/42672271
 * 原理
 http://www.cnblogs.com/davenkin/p/gradle-learning-1.html 
 
-
+------------------------------------
 * [gradle中如何实现maven的bom功能](https://www.coder4.com/archives/5884)
+* [gradle 中 添加插件的方法和注意点](https://blog.csdn.net/xiaoliuliu2050/article/details/53424753)
+* [Spring IO Platform简介及示例-io.spring.dependency-management](https://www.cnblogs.com/chenliyang/p/6542867.html)
 ------------------------------------
 * @see https://www.cnblogs.com/mr-wuxiansheng/p/6189438.html
 ```
