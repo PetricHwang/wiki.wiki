@@ -4,6 +4,8 @@ https://blog.csdn.net/itfootball/article/details/42672271
 * 原理
 http://www.cnblogs.com/davenkin/p/gradle-learning-1.html 
 
+
+* [gradle中如何实现maven的bom功能](https://www.coder4.com/archives/5884)
 ------------------------------------
 * @see https://www.cnblogs.com/mr-wuxiansheng/p/6189438.html
 ```
