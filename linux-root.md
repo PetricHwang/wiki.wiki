@@ -45,3 +45,8 @@ vi /etc/ssh/sshd_config
 ```
 
 >>找到PermitRootLogin yes,yes改为no，wq保存并推出，reboot重启服务器测试吧。
+
+- 创建用户
+```
+useradd pjh &&  echo '1234567' | passwd --stdin  pjh
+```
