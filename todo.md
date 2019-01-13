@@ -21,3 +21,9 @@
 5.springboot启动的原理
 
 6.。。。
+
+
+7. netty
+  - https://www.v2ex.com/amp/t/495471 
+  - https://waylau.gitbooks.io/netty-4-user-guide/content/
+  - https://waylau.gitbooks.io/essential-netty-in-action/GETTING%20STARTED/Building%20Blocks.html
