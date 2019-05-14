@@ -23,3 +23,4 @@
 * [IO](io)
 * [Restful](restful)
 * [验证码](https://www.mmuaa.com/post/a0dc4687b47a53a7.html)
+* [captchalinux中文字体](https://www.cnblogs.com/wchw2008/p/10275551.html)
