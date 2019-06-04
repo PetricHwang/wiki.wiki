@@ -28,3 +28,4 @@
 * [MySQL 闭包](MySQL-ClourseTable) 
 * [JMeter](https://blog.csdn.net/chwshuang/article/details/48830273)
 * [计费系统](bill)
+* [微服务技术选型](technology-chose)
