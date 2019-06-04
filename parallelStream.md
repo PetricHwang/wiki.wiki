@@ -46,18 +46,19 @@ public class Main {
         System.out.println("串行执行的大小：" + list1.size());
         System.out.println("并行执行的大小：" + list2.size());
         System.out.println("加锁并行执行的大小：" + list3.size());*/
-        IntStream.range(0, 100000).forEach(list1::add);
+        IntStream.range(0, 10).forEach(list1::add);
 
-        List<Integer> collect = list1.parallelStream().collect(Collectors.toList());
+        List<Integer> collect = list1.parallelStream().collect(Collectors.toList()); // 有序
 
         List<String> res = new ArrayList<>();
 
-        list1.parallelStream().forEach(a-> res.add("1"+a));
+        list1.parallelStream().forEach(a -> res.add("s" + a)); // 无序
 
-        System.out.println("串行执行的大小：" + collect.size());
+        System.out.println("执行的大小：" + collect.size());
+        System.out.println("内容：" + collect);
         System.out.println("串行执行的大小：" + res.size());
-        }
+        System.out.println("内容：" + res);
+    }
 
 }
-
 ```
