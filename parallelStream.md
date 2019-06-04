@@ -1,7 +1,12 @@
 - 深入浅出 
 > https://blog.csdn.net/u011001723/article/details/52794455
+
+- 平行流内list.add()，list为外部变量
+> https://blog.csdn.net/rocketluoqq/article/details/81809655
+
 - 实例认证
 > https://m.jb51.net/article/149901.htm
+
 ```java
 import java.util.ArrayList;
 import java.util.List;
