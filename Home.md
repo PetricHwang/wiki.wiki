@@ -30,3 +30,4 @@
 * [计费系统](bill)
 * [微服务技术选型](technology-chose)
 * [parallelStream](parallelStream)
+* [变量缩写](https://segmentfault.com/a/1190000009099909)
