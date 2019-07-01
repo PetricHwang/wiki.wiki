@@ -1,3 +1,12 @@
+# api implementation https://blog.csdn.net/u011598031/article/details/82152071
+``` 
+// 推荐 implementation
+api(compile) a->b, b->c, a->c
+implementation a->b, b->c, a!->c 
+```
+
+
+
 https://docs.gradle.org/current/userguide/java_plugin.html#sec:some_source_set_examples
 https://blog.csdn.net/itfootball/article/details/42672271
 
