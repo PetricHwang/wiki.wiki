@@ -2,7 +2,8 @@
 ``` 
 // 推荐 implementation
 api(compile) a->b, b->c, a->c
-implementation a->b, b->c, a!->c 
+implementation a->b, b->c, a!->c
+testImplementation 'junit:junit:4.12'
 ```
 
 
