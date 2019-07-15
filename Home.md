@@ -34,3 +34,4 @@
 * [命名等规范](https://www.cnblogs.com/caixueliang/p/7469638.html)
 * [MongoDB](http://www.manongjc.com/article/94575.html)
 * [git](git)
+* [redis入门指南](redis入门指南)
