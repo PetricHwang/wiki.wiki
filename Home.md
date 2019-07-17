@@ -35,3 +35,4 @@
 * [MongoDB](mongodb)
 * [git](git)
 * [redis入门指南](redis入门指南)
+* [linux查杀木马](linux-safe)
