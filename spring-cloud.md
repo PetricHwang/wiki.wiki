@@ -7,4 +7,4 @@
 
 
 * api gateway
-- 微服务架构~BFF和网关是如何演化出来的(gateway + bbf) https://www.cnblogs.com/dadadechengzi/p/9373069.html
+- 微服务架构~BFF和网关是如何演化出来的(gateway + bbf) https://www.cnblogs.com/dadadechengzi/p/9373069.html https://www.cnblogs.com/dadadechengzi/p/9478061.html
