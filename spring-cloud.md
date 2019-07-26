@@ -13,3 +13,7 @@ https://www.cnblogs.com/dadadechengzi/p/9478061.html
 https://blog.roncoo.com/article/133371
 - 微服务架构~Netflix的微服务是如何分层的
 https://mp.weixin.qq.com/s/r4mpv_Fq2zbtS-tkUYEs2g
+
+
+* Feign性能优化注意事项 https://www.cnblogs.com/moonandstar08/p/7565442.html
+* Spring Boot | 使用Feign作为HTTP客户端调用远程HTTP服务 https://blog.csdn.net/u010541670/article/details/80068575
