@@ -37,3 +37,4 @@
 * [redis入门指南](redis入门指南)
 * [linux查杀木马](linux-safe)
 * [java核心技术36讲](java-core)
+* [Java并发编程实战](Java并发编程实战)
