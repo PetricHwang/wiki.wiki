@@ -1,6 +1,13 @@
-### 可见性、原子性和有序性问题：并发编程Bug的源头
-> happen-before
-> JVM逃逸分析
+### [01 | 可见性、原子性和有序性问题：并发编程Bug的源头](https://time.geekbang.org/column/article/83682)
+1. 缓存导致的**可见性**问题
+1. 线程切换带来的**原子性**问题
+1. 编译优化带来的**有序性**问题
+
+问题：
+> -  happen-before
+> - JVM逃逸分析
+
+### []()
 
 ### 如何用一把锁保护多个资源？
 > 可变对象不能作为锁 this.password this.balance
