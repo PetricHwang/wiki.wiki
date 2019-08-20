@@ -2,8 +2,7 @@
 1. 缓存导致的**可见性**问题
 1. 线程切换带来的**原子性**问题
 1. 编译优化带来的**有序性**问题
-
-> - JVM逃逸分析
+    > - JVM逃逸分析
 
 ### [02 | Java内存模型：看Java如何解决可见性和有序性问题](https://time.geekbang.org/column/article/84017)
 1. **按需禁用缓存**：解决可见性
@@ -13,13 +12,15 @@
 - **Happens-Before规则**
     > 前面一个操作的结果对后续操作是可见的
 
-### [03 | 互斥锁解决原子性问题](https://time.geekbang.org/column/article/84344)
+### [03 | 互斥锁（上）：解决原子性问题](https://time.geekbang.org/column/article/84344)
 1. **锁**：解决原子性问题
-    > * synchronized（管程）：保证原子性、也保证可见性（管程中锁的规则）
-    > * 受保护资源和锁之间的关联关系是 N:1 的关系——同一把锁来保护多个资源
+    > synchronized（管程）：保证原子性、也保证可见性（管程中锁的规则）
 
-### 如何用一把锁保护多个资源？
-> 可变对象不能作为锁 this.password this.balance
+    > 受保护资源和锁之间的关联关系是 N:1 的关系——同一把锁来保护多个资源
+
+### [04 | 互斥锁（上）：如何用一把锁保护多个资源？](https://time.geekbang.org/column/article/84601)
+1. 
+    > 可变对象不能作为锁 this.password this.balance
 
 ### 一不小心就死锁了，怎么办？
 只有以下这四个条件都发生时才会出现死锁： 
