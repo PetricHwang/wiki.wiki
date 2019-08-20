@@ -4,13 +4,18 @@
 1. 编译优化带来的**有序性**问题
 
 > - JVM逃逸分析
+
 ### [02 | Java内存模型：看Java如何解决可见性和有序性问题](https://time.geekbang.org/column/article/84017)
 1. **按需禁用缓存**：解决可见性
 1. **按需禁用编译优化**：解决有序性问题
     > 使用`volatile`禁用缓存和编译优化
 
 - **Happens-Before规则**
-  > 前面一个操作的结果对后续操作是可见的
+    > 前面一个操作的结果对后续操作是可见的
+
+### [03 | 互斥锁解决原子性问题](https://time.geekbang.org/column/article/84344)
+1. **锁**：解决原子性问题
+    > synchronized
 
 ### 如何用一把锁保护多个资源？
 > 可变对象不能作为锁 this.password this.balance
