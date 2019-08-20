@@ -172,5 +172,6 @@ public class Account {
 3. 性能问题：
 
 ### [08 | 管程：并发编程的万能钥匙](https://time.geekbang.org/column/article/86089)
+1. **管程**：管理共享变量以及对共享变量的操作过程，让他们支持并发
 
 
