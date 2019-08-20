@@ -159,6 +159,15 @@ public class Account {
 1. **用 synchronized 实现等待 - 通知机制**：synchronized 配合 wait()、notify()、notifyAll() 这三个方法就能轻松实现
    >如果 synchronized 锁定的是 this，那么对应的一定是 this.wait()、this.notify()、this.notifyAll()；如果 synchronized 锁定的是 target，那么对应的一定是 target.wait()、target.notify()、target.notifyAll() 。而且 wait()、notify()、notifyAll() 这三个方法能够被调用的前提是已经获取了相应的互斥锁，所以我们会发现 wait()、notify()、notifyAll() 都是在 synchronized{}内部被调用的。如果在 synchronized{}外部调用，或者锁定的 this，而用 target.wait() 调用的话，JVM 会抛出一个运行时异常：java.lang.IllegalMonitorStateException
 
+### [07 | 安全行、活跃性以及性能问题](https://time.geekbang.org/column/article/85702)
+1. 安全性问题：线程安全
+2. 活跃性问题：死锁、活锁、饥饿锁
+    - **死锁**：发生“死锁”后线程会互相等待，而且会一直等待下去，在技术上的表现形式是线程永久地“阻塞”了。
+    - **活锁**：有时线程虽然没有发生阻塞，但仍然会存在执行不下去的情况，这就是所谓的“活锁”；
+        > 解决“活锁”的方案很简单，谦让时，尝试等待一个随机的时间就可以了
+    - **饥饿锁**：
+
+3. 
 
 
 
