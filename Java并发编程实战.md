@@ -47,7 +47,7 @@ B=200+100=300(线程1)
 1. 对于“循环等待”这个条件，可以靠按序申请资源来预防。所谓按序申请，是指资源是有线性顺序的，申请的时候可以先申请资源序号小的，再申请资源序号大的，这样线性化后自然就不存在循环了。
 
 - 占用且等待
-```
+```java
 public class Allocator {
 	private final List<Account> als=new LinkedList<Account>();
 	// 一次性申请所有资源
