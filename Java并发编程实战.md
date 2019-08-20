@@ -15,7 +15,8 @@
 
 ### [03 | 互斥锁解决原子性问题](https://time.geekbang.org/column/article/84344)
 1. **锁**：解决原子性问题
-    > synchronized
+    > * synchronized
+    > * 受保护资源和锁之间的关联关系是 N:1 的关系——同一把锁来保护多个资源
 
 ### 如何用一把锁保护多个资源？
 > 可变对象不能作为锁 this.password this.balance
