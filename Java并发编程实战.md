@@ -155,5 +155,8 @@ public class Account {
 ```
 
 ### [06 | 用“等待-通知”机制优化循环等待？](https://time.geekbang.org/column/article/85241)
+1. **一个完整的等待 - 通知机制**：线程首先获取互斥锁，当线程要求的条件不满足时，释放互斥锁，进入等待状态；当要求的条件满足时，通知等待的线程，重新获取互斥锁。
+1. **用 synchronized 实现等待 - 通知机制**：synchronized 配合 wait()、notify()、notifyAll() 这三个方法就能轻松实现
+
 
 
