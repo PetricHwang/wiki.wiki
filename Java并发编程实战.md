@@ -19,7 +19,7 @@
     > 受保护资源和锁之间的关联关系是 N:1 的关系——同一把锁来保护多个资源
 
 ### [04 | 互斥锁（下）：如何用一把锁保护多个资源？](https://time.geekbang.org/column/article/84601)
-1. 
+1. 锁能覆盖所有受保护资源
     > 可变对象不能作为锁 this.password this.balance
 ```
 B=200(线程1)
