@@ -7,8 +7,8 @@
 > -  happen-before
 > - JVM逃逸分析
 ### [02 | Java内存模型：看Java如何解决可见性和有序性问题](https://time.geekbang.org/column/article/84017)
-1. 按需禁用缓存：解决可见性
-1. 按需禁用编译优化：解决有序性问题
+1. **按需禁用缓存**：解决可见性
+1. **按需禁用编译优化**：解决有序性问题
 
 ### 如何用一把锁保护多个资源？
 > 可变对象不能作为锁 this.password this.balance
