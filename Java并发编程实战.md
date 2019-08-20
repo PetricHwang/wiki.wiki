@@ -45,3 +45,108 @@ B=200+100=300(线程1)
 1. 对于“占用且等待”这个条件，我们可以一次性申请所有的资源，这样就不存在等待了。
 1. 对于“不可抢占”这个条件，占用部分资源的线程进一步申请其他资源时，如果申请不到，可以主动释放它占有的资源，这样不可抢占这个条件就破坏掉了。
 1. 对于“循环等待”这个条件，可以靠按序申请资源来预防。所谓按序申请，是指资源是有线性顺序的，申请的时候可以先申请资源序号小的，再申请资源序号大的，这样线性化后自然就不存在循环了。
+
+- 占用且等待
+```
+public class Allocator {
+	private final List<Account> als=new LinkedList<Account>();
+	// 一次性申请所有资源
+	public synchronized void apply(Account from, Account to) {
+		// 经典写法
+		while (als.contains(from) || als.contains(to)) {
+			try {
+				System.out.println("等待用户 -> "+from.getId()+"_"+to.getId());
+				wait();
+			} catch (Exception e) {
+				//notify + notifyAll 不会来这里
+				System.out.println("异常用户 -> "+from.getId()+"_"+to.getId());
+				e.printStackTrace();
+			}
+		}
+		als.add(from);
+		als.add(to);
+	}
+	// 归还资源
+	public synchronized void free(Account from, Account to) {
+		System.out.println("唤醒用户 -> "+from.getId()+"_"+to.getId());
+		als.remove(from);
+		als.remove(to);
+		notifyAll();
+	}
+	
+	private Allocator(){}
+	public static Allocator getInstance(){
+        return AllocatorSingle.install;
+    }
+    static class AllocatorSingle{
+        public static Allocator install = new Allocator();
+    }
+}
+
+Account a1 = new Account(Allocator.getInstance(), 1,1000);
+Account a2 = new Account(Allocator.getInstance(), 2, 1000);
+a1.transfer(a2, 100);
+
+public class Account {
+	// actr 应该为单例
+	private final Allocator actr;
+	//唯一账号
+	private final long id;
+	//余额
+	private int balance;
+	public Account(Allocator actr,long id,int balance){
+		this.actr=actr;
+		this.id=id;
+		this.balance=balance;
+	}
+	// 转账
+	public void transfer(Account target, int amt) {
+		// 一次性申请转出账户和转入账户，直到成功
+		actr.apply(this, target);
+		try {
+			//TODO 有了资源管理器，这里的synchronized锁就不需要了吧？！
+			if (this.balance > amt) {
+				this.balance -= amt;
+				target.balance += amt;
+			}
+			//模拟数据库操作时间
+			try {
+				Thread.sleep(new Random().nextInt(2000));
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+		} finally {
+			actr.free(this, target);
+		}
+	}
+	
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + (int) (id ^ (id >>> 32));
+		return result;
+	}
+	/**
+	* 用于判断两个用户是否一致
+	*/
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Account other = (Account) obj;
+		if (id != other.id)
+			return false;
+		return true;
+	}
+	public long getId() {
+		return id;
+	}
+}
+```
+
+
