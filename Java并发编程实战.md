@@ -157,6 +157,8 @@ public class Account {
 ### [06 | 用“等待-通知”机制优化循环等待？](https://time.geekbang.org/column/article/85241)
 1. **一个完整的等待 - 通知机制**：线程首先获取互斥锁，当线程要求的条件不满足时，释放互斥锁，进入等待状态；当要求的条件满足时，通知等待的线程，重新获取互斥锁。
 1. **用 synchronized 实现等待 - 通知机制**：synchronized 配合 wait()、notify()、notifyAll() 这三个方法就能轻松实现
+   >如果 synchronized 锁定的是 this，那么对应的一定是 this.wait()、this.notify()、this.notifyAll()；如果 synchronized 锁定的是 target，那么对应的一定是 target.wait()、target.notify()、target.notifyAll() 。而且 wait()、notify()、notifyAll() 这三个方法能够被调用的前提是已经获取了相应的互斥锁，所以我们会发现 wait()、notify()、notifyAll() 都是在 synchronized{}内部被调用的。如果在 synchronized{}外部调用，或者锁定的 this，而用 target.wait() 调用的话，JVM 会抛出一个运行时异常：java.lang.IllegalMonitorStateException
+
 
 
 
