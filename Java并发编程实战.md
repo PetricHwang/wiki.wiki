@@ -184,3 +184,22 @@ public class Account {
 **Java SDK 并发包通过 Lock 和 Condition两个接口来实现管程**
 1. Lock用于解决***互斥***问题
 1. Condition用于解决***同步***问题
+1. 如何保证**可见性**? 利用了 **volatile** 相关的 Happens-Before规则
+```java
+class X {
+  private final Lock rtl =
+  new ReentrantLock();
+  int value;
+  public void addOne() {
+    // 获取锁
+    rtl.lock();  
+    try {
+      value+=1;
+    } finally {
+      // 保证锁能释放
+      rtl.unlock();
+    }
+  }
+}
+
+```
