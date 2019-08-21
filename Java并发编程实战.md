@@ -11,6 +11,8 @@
 
 - **Happens-Before规则**
     > 前面一个操作的结果对后续操作是可见的
+    > [Java锁是如何保证数据可见性的](http://ifeve.com/java%E9%94%81%E6%98%AF%E5%A6%82%E4%BD%95%E4%BF%9D%E8%AF%81%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%81%E6%80%A7%E7%9A%84/)
+
 
 ### [03 | 互斥锁（上）：解决原子性问题](https://time.geekbang.org/column/article/84344)
 1. **锁**：解决原子性问题
