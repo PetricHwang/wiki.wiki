@@ -174,8 +174,11 @@ public class Account {
 ### [08 | 管程：并发编程的万能钥匙](https://time.geekbang.org/column/article/86089)
 1. **管程**
     > 管理共享变量以及对共享变量的操作过程，让他们支持并发。翻译成Java领域的语言，就是管理类的成员变量和成员方法，让这个类是线程安全的。
-2. **怎么管？**
+1. **怎么管？**
     > ***互斥***：即同一时刻只允许一个线程访问共享资源
     > ***同步***：线程之间如何通信、协作。
 
-
+### [14 | Lock和Condition（上）：隐藏在并发包中的管程](https://time.geekbang.org/column/article/87779)
+**Java SDK 并发包通过 Lock 和 Condition两个接口来实现管程**
+1. Lock用于解决***互斥***问题
+1. Condition用于解决***同步***问题
