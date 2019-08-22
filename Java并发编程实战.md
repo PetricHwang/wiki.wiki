@@ -217,3 +217,53 @@ Synchronized的 ***wait()、notify()、notifyAll()*** 语义一样
     1. 调用方创建一个子线程，在子线程中执行方法调用，这种调用我们称为异步调用；
     1. 方法实现的时候，创建一个新的线程执行主要逻辑，主线程直接 return，这种方法我们一般称为异步方法。
 1. **异步转同步问题？**
+
+### [16 | Semaphore：如何快速实现一个限流器？](https://time.geekbang.org/column/article/88499)
+1. 信号量模型
+   `init`、`down()`-acquire()、`up`-release()
+```java
+class Semaphore{
+  // 计数器
+  int count;
+  // 等待队列
+  Queue queue;
+  // 初始化操作
+  Semaphore(int c){
+    this.count=c;
+  }
+  // 
+  void down(){
+    this.count--;
+    if(this.count<0){
+      // 将当前线程插入等待队列
+      // 阻塞当前线程
+    }
+  }
+  void up(){
+    this.count++;
+    if(this.count<=0) {
+      // 移除等待队列中的某个线程 T
+      // 唤醒线程 T
+    }
+  }
+}
+
+```
+```java
+static int count;
+// 初始化信号量
+static final Semaphore s 
+    = new Semaphore(1);
+// 用信号量保证互斥    
+static void addOne() {
+  s.acquire();
+  try {
+    count+=1;
+  } finally {
+    s.release();
+  }
+}
+
+```
+
+1. 
