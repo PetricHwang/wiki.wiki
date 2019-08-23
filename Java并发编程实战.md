@@ -269,6 +269,10 @@ static void addOne() {
 1. 
 
 ### [17 | ReadWriteLock：如何快速实现一个完备的缓存？](https://time.geekbang.org/column/article/88909)
+1. 允许多个线程同时读共享变量
+1. 只允许一个线程写共享变量
+1. 如果一个写下线程正在执行写操作，此时禁止读线程读共享变量
+
 ```java
 class Cache<K,V> {
   final Map<K, V> m =
@@ -310,4 +314,3 @@ class Cache<K,V> {
 }
 
 ```
-1.
