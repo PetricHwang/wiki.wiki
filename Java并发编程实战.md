@@ -317,7 +317,7 @@ class Cache<K,V> {
 ### [18 | StampedLock：有没有比读写锁更快的锁？](https://time.geekbang.org/column/article/89456)
 1. ReadWriteLock支持两种模式：**读锁**、**写锁**
 1. StampedLock支持三种模式：**写锁**、**悲观读锁**、**乐观读**
-    写锁、悲观读锁和ReadWriteLock的写锁、读锁的语义非常类似，允许多个线程同时获取悲观读锁，但只允许一个线程获取写锁，写锁和悲观读锁是互斥的。不同的是：StampedLock里的写锁和悲观读锁加锁成功之后，都会返回一个stamp；然后解锁的时候，需要传入这个stamp。相关代码：
+    >写锁、悲观读锁和ReadWriteLock的写锁、读锁的语义非常类似，允许多个线程同时获取悲观读锁，但只允许一个线程获取写锁，写锁和悲观读锁是互斥的。不同的是：StampedLock里的写锁和悲观读锁加锁成功之后，都会返回一个stamp；然后解锁的时候，需要传入这个stamp。相关代码：
 ```java
 final StampedLock sl = 
   new StampedLock();
