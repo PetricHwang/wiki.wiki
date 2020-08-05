@@ -12,7 +12,6 @@
 * [Gradle](gradle)
 * [Gradle Task顺序](https://blog.csdn.net/lzyzsd/article/details/46935405)
 * [Linux Root](linux-root)
-* [CNAME Q](https://www.guokr.com/blog/782861/)
 * [HashMap](HashMap)
 * [boolean Boolean success isSuccess](boolean-Boolean-success-isSuccess)
 * [Hibernate Validator](hibernate-validator)
